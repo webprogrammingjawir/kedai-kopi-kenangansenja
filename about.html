@@ -3,32 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> | Kopi Kenangan Senja</title>
+  <title>Tentang Kami | Kopi Kenangan Senja</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
   <script src="https://unpkg.com/feather-icons"></script>
+  
+  <!-- Alpine JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Unified Navbar & Dropdown Hover Style -->
+  <style>
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 7%;
+      background-color: rgba(1, 1, 1, 0.9);
+      border-bottom: 1px solid #513c28;
+      z-index: 9999;
+    }
+
+    .navbar .navbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar .navbar-nav a {
+      color: #fff;
+      font-size: 1.2rem;
+      margin: 0 1rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .navbar .navbar-nav a:hover {
+      color: var(--primary);
+    }
+
+    .navbar .navbar-nav a::after {
+      content: '';
+      display: block;
+      padding-bottom: 0.3rem;
+      border-bottom: 0.1rem solid var(--primary);
+      transform: scaleX(0);
+      transition: 0.2s linear;
+    }
+
+    .navbar .navbar-nav a:hover::after {
+      transform: scaleX(0.5);
+    }
+
+    /* Dropdown Styling */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #111;
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 0.5rem 0;
+      z-index: 1000;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      margin: 0 !important;
+      color: #fff;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #1a1a1a;
+      color: var(--primary);
+      padding-left: 1.5rem !important;
+    }
+
+    .dropdown-menu a::after {
+      display: none !important;
+    }
+
+    /* Hamburger responsive */
+    #hamburger-menu {
+      display: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      #hamburger-menu {
+        display: inline-block;
+      }
+      .navbar .navbar-nav {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        background-color: #fff;
+        width: 25rem;
+        height: 100vh;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem;
+        transition: 0.3s;
+      }
+      .navbar .navbar-nav.active {
+        right: 0;
+      }
+      .navbar .navbar-nav a {
+        color: var(--bg);
+        margin: 1rem 0;
+      }
+      .dropdown-menu {
+        position: static;
+        background-color: #f5f5f5;
+        border: none;
+        box-shadow: none;
+      }
+      .dropdown-menu a {
+        color: #333 !important;
+      }
+    }
+  </style>
+
+  <!-- App -->
+  <script src="src/app.js"></script>
 </head>
-<body>
+<body x-data="{ mobileNav: false }">
 
   <!-- Navbar -->
   <nav class="navbar">
     <a href="index.html" class="navbar-logo">kenangan<span>senja</span>.</a>
-    <div class="navbar-nav">
-  <a href="index.html">Home</a>
-  <a href="about.html">Tentang Kami</a>
-  <a href="menu.html">Menu</a>
-  <a href="product.html">Produk</a>
-  <a href="contact.html">Kontak</a>
-  
-  <!-- 3 Link Tambahan -->
-  <a href="promo.html">Promo</a>
-  <a href="blog.html">Blog</a>
-  <a href="faq.html">FAQ</a>
-</div>    
-    <!-- SHopping cart start-->
-     <div class="shopping-cart">
+    
+    <div class="navbar-nav" :class="mobileNav ? 'active' : ''">
+      <a href="index.html">Home</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      
+      <!-- Dropdown Katalog Produk -->
+      <div class="dropdown">
+        <a href="#" @click.prevent style="display: flex; align-items: center; gap: 4px;">
+          <span>Katalog Produk</span>
+          <i data-feather="chevron-down" width="16" height="16"></i>
+        </a>
+        <div class="dropdown-menu">
+          <a href="product.html">Biji Kopi (Beans)</a>
+          <a href="promo.html">Paket Promo</a>
+        </div>
+      </div>
+
+      <a href="contact.html">Kontak</a>
+      <a href="promo.html">Promo</a>
+      <a href="blog.html">Blog</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+
+    <div class="navbar-extra">
+      <a href="#" id="search-button"><i data-feather="search"></i></a>
+      <a href="#" id="shopping-cart-button">
+        <i data-feather="shopping-cart"></i>
+        <span class="quantity-badge" x-show="$store.cart.quantity" x-text="$store.cart.quantity"></span>
+      </a>
+      <a href="#" id="hamburger-menu" @click.prevent="mobileNav = !mobileNav"><i data-feather="menu"></i></a>
+    </div>
+    
+    <div class="search-form">
+      <input type="search" id="search-box" placeholder="Cari...">
+      <label for="search-box"><i data-feather="search"></i></label>
+    </div>
+
+    <!-- Shopping cart start -->
+    <div class="shopping-cart">
       <div class="cart-item">
         <img src="img/product/1.jpg" alt="produk 1">
         <div class="item-detail">
@@ -37,29 +200,10 @@
         </div>
         <i data-feather="trash-2" class="remove-item"></i>
       </div>
-      <div class="cart-item">
-        <img src="img/product/2.jpg" alt="produk 1">
-        <div class="item-detail">
-          <h3>produk 2</h3>
-          <div class="item-price">IDR 30K</div>
-        </div>
-        <i data-feather="trash-2" class="remove-item"></i>
-      </div>
-      <div class="cart-item">
-        <img src="img/product/3.jpg" alt="produk 1">
-        <div class="item-detail">
-          <h3>produk 3</h3>
-          <div class="item-price">IDR 30K</div>
-        </div>
-        <i data-feather="trash-2" class="remove-item"></i>
-      </div>
-     </div>
-    <!-- SHopping cart end -->
-  
-  
-  
-  
+    </div>
+    <!-- Shopping cart end -->
   </nav>
+
   <!-- About Section -->
   <section id="about" class="about">
     <h2><span>Tentang</span> Kami</h2>
@@ -84,23 +228,6 @@
 
   <!-- Footer -->
   <footer>
-
-   <div class="navbar-nav">
-  <a href="index.html">Home</a>
-  <a href="about.html">Tentang Kami</a>
-  <a href="menu.html">Menu</a>
-  <a href="product.html">Produk</a>
-  <a href="contact.html">Kontak</a>
-  
-  <!-- 3 Link Tambahan -->
-  <a href="promo.html">Promo</a>
-  <a href="blog.html">Blog</a>
-  <a href="faq.html">FAQ</a>
-</div>
-
-    <div class="credit">
-      <p>Created by <a href="#">MuhammadIkhwan</a>. | &copy; 2025.</p>
-=======
     <div class="socials">
       <a href="#"><i data-feather="instagram"></i></a>
       <a href="#"><i data-feather="twitter"></i></a>
@@ -108,7 +235,6 @@
     </div>
     <div class="credit" style="margin-top: 1rem;">
       <p>Created by <a href="#">MuhammadIkhwan</a>. | &copy; 2026.</p>
->>>>>>> 92424b8 (Update tampilan web dan navbar)
     </div>
   </footer>
 
@@ -116,4 +242,4 @@
   <script src="js/script.js"></script>
 
 </body>
-
+</html>
