@@ -47,6 +47,7 @@
   font-weight: 400;
 }
 
+[data-theme="light"] .hero .content .cta[style*="rgba(20, 20, 20"],
 [data-theme="light"] .hero .content .cta[style*="rgba(20,20,20"] {
   background: rgba(255, 255, 255, 0.9) !important;
   color: #1e1915 !important;
@@ -145,7 +146,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 1rem;
-  height: 4.4rem;
+  height: 4.8rem;
 }
 
 .navbar-logo img {
@@ -631,7 +632,7 @@ body {
   }
 }
 
-/* ================= Common Sections & Product Cards ================= */
+/* ================= Common Sections & Katalog Produk Profesional ================= */
 .section-block {
   padding: 6.5rem 7% 4rem;
 }
@@ -658,74 +659,101 @@ body {
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
-  gap: 3rem;
+  grid-template-columns: repeat(auto-fill, minmax(29rem, 1fr));
+  gap: 2.6rem;
+  align-items: stretch;
 }
 
 .product-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 2.5rem 2.2rem;
-  text-align: center;
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: left;
   transition: var(--transition);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
 }
 
 .product-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   border-color: var(--primary);
-  box-shadow: 0 15px 40px rgba(197, 155, 103, 0.16);
+  box-shadow: 0 16px 36px rgba(197, 155, 103, 0.16);
 }
 
 .product-specs {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--primary);
-  font-weight: 500;
-  margin-bottom: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 0.5rem;
 }
 
 .product-stock-label {
   display: inline-block;
-  font-size: 1.2rem;
+  width: fit-content;
+  font-size: 1.18rem;
+  font-weight: 500;
   color: var(--text-muted);
   background-color: var(--bg-surface);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-color);
   padding: 0.35rem 1.1rem;
   border-radius: 50px;
   margin-bottom: 1.2rem;
 }
 
+/* Bingkai Pameran Gambar Seragam 1:1 (Anti-Crop) */
 .product-card img {
   width: 100%;
-  height: 20rem;
-  object-fit: cover;
-  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 155, 103, 0.1) 0%,
+    var(--bg-surface) 75%
+  );
+  padding: 1.4rem;
+  border-radius: 14px;
   border: 1px solid var(--border-color);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover img {
+  transform: scale(1.04);
 }
 
 .product-card h3 {
-  font-size: 2rem;
+  font-size: 1.95rem;
   font-weight: 600;
   color: #fff;
   margin-bottom: 0.6rem;
+  line-height: 1.3;
 }
 
 .product-desc {
   font-size: 1.35rem;
   color: var(--text-muted);
   margin-bottom: 1.4rem;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .product-price {
-  font-size: 1.75rem;
+  font-size: 1.85rem;
   font-weight: 700;
   color: var(--primary);
-  margin-bottom: 1.5rem;
+  padding-top: 1.2rem;
+  margin-bottom: 1.4rem;
+  border-top: 1px dashed var(--border-color);
 }
 
 .product-actions {
@@ -1003,11 +1031,15 @@ body {
 }
 
 .modal-content img {
-  height: 22rem;
-  width: 19rem;
-  object-fit: cover;
-  border-radius: 12px;
+  width: 22rem;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: contain;
+  background-color: var(--bg-card);
+  padding: 1.2rem;
+  border-radius: 14px;
   border: 1px solid var(--border-color);
+  flex-shrink: 0;
 }
 
 /* ================= About, Promo, Blog, FAQ, Contact, Orders ================= */
@@ -1634,12 +1666,10 @@ footer .credit {
   left: 140%;
 }
 
-.product-card img,
 .info-card img {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.product-card:hover img,
 .info-card:hover img {
   transform: scale(1.05);
 }
@@ -2222,4 +2252,30 @@ footer .credit {
   .rec-bean-card .btn-product-add {
     width: 100%;
   }
+}
+
+/* ================= Halaman Promo Spesial (Anti-Crop & Rapi) ================= */
+#promo-grid .info-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  border-radius: 18px;
+}
+
+#promo-grid .info-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  max-height: 24rem;
+  object-fit: contain;
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 155, 103, 0.1) 0%,
+    var(--bg-surface) 78%
+  );
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 1.6rem;
 }

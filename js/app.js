@@ -5,7 +5,16 @@ const getProducts = () => {
   const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
   if (saved) {
     try {
-      return JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      // Sinkronkan harga, nama, gambar, & deskripsi dari INITIAL_PRODUCTS sambil mempertahankan stok tersisa
+      const synced = INITIAL_PRODUCTS.map((initProd) => {
+        const existing = parsed.find((p) => p.id === initProd.id);
+        return existing
+          ? { ...initProd, stock: existing.stock }
+          : { ...initProd };
+      });
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(synced));
+      return synced;
     } catch (e) {
       console.error("Gagal membaca produk dari storage:", e);
     }
@@ -490,7 +499,7 @@ const renderPromoPage = () => {
         <span class="badge-pill">${item.badge}</span>
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
-        <p style="font-size:1.25rem; color:var(--primary); font-weight:600;">${item.validUntil}</p>
+        <p style="font-size:1.25rem; color:var(--primary); font-weight:600;">${item.validUntil || ""}</p>
         <a href="product.html" class="checkout-button">Belanja Sekarang</a>
       </article>
     `,

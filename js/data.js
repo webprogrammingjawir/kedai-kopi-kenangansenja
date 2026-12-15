@@ -1,5 +1,5 @@
 const STORAGE_KEYS = {
-  PRODUCTS: "kks_products_v2",
+  PRODUCTS: "kks_products_v3",
   CART: "kks_cart_v2",
   ORDERS: "kks_orders_v2",
 };
@@ -167,16 +167,34 @@ const INITIAL_PRODUCTS = [
     description:
       "Paket lengkap untuk mulai menyeduh manual di rumah: berisi 1 V60 Dripper 01, 40 lembar kertas filter, serta 1 pack Aceh Gayo 250g.",
   },
+  {
+    id: 10,
+    name: "Tumbler Kolaborasi Doomsday",
+    category: "Merchandise",
+    badge: "Limited Edition",
+    price: 159000,
+    stock: 15,
+    roast_level: "Stainless Steel 500ml",
+    origin: "Kopi Kenangan Senja x Doomsday",
+    tasting_notes: "Tahan Panas & Dingin hingga 12 Jam",
+    acidity: 0,
+    body: 0,
+    sweetness: 0,
+    is_bean: false,
+    img: "popup.png",
+    description:
+      "Tumbler eksklusif edisi terbatas hasil kolaborasi Kopi Kenangan Senja x Doomsday. Material stainless steel double-wall 500ml yang menjaga suhu kopi panas maupun dingin lebih lama.",
+  },
 ];
 
 const PROMOS_DATA = [
   {
-    id: "promo-1",
-    badge: "Promo Bulanan",
-    title: "Beli 2 Gratis 1 Biji Kopi 250g",
-    desc: "Nikmati bonus 1 kemasan 250g varian pilihan setiap pembelian 2 pack biji kopi single origin atau blend.",
-    validUntil: "Berlaku hingga akhir bulan ini",
-    img: "img/promo/banner2.png",
+    id: "promo-doomsday",
+    badge: "Limited Edition",
+    title: "Promo Tumbler Kolaborasi Doomsday",
+    desc: "Dapatkan Tumbler eksklusif edisi kolaborasi Kopi Kenangan Senja x Doomsday untuk setiap pembelian paket bundling atau minimal transaksi tertentu selama persediaan masih ada.",
+    validUntil: "Selama persediaan masih ada",
+    img: "img/promo/popup.png",
   },
   {
     id: "promo-2",

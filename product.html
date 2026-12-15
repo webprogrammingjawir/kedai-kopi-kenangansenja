@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Katalog Beans | Kopi Kenangan Senja</title>
+    <title>Katalog Produk | Kopi Kenangan Senja</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,10 +18,10 @@
 
     <!-- Katalog Section -->
     <section class="section-block" id="catalog">
-      <h2 class="section-title"><span>Katalog</span> Biji Kopi</h2>
+      <h2 class="section-title"><span>Katalog</span> Kopi &amp; Produk</h2>
       <p class="section-subtitle">
-        Pilih biji kopi segar hasil sangrai terbaik sesuai karakter rasa dan
-        metode seduh favoritmu.
+        Kurasi biji kopi segar hasil sangrai presisi, kopi siap minum, paket
+        bundling, hingga merchandise kolaborasi edisi terbatas.
       </p>
 
       <div class="catalog-toolbar">
@@ -45,6 +45,9 @@
           <button type="button" class="filter-btn" data-filter="Paket Bundling">
             Paket Bundling
           </button>
+          <button type="button" class="filter-btn" data-filter="Merchandise">
+            Merchandise
+          </button>
         </div>
 
         <div class="catalog-search-box">
@@ -57,7 +60,7 @@
           <input
             type="text"
             id="catalog-search"
-            placeholder="Cari nama beans, asal daerah, atau rasa..."
+            placeholder="Cari nama produk, asal daerah, atau rasa..."
           />
         </div>
       </div>
@@ -74,8 +77,7 @@
           margin-top: 3rem;
         "
       >
-        Tidak ada biji kopi yang cocok dengan filter atau kata kunci
-        pencarianmu.
+        Tidak ada produk yang cocok dengan filter atau kata kunci pencarianmu.
       </p>
     </section>
 
@@ -98,7 +100,7 @@
         <div class="modal-content">
           <img
             id="modal-prod-img"
-            src="img/product/1.jpg"
+            src="img/product/robusta-brazil.jpg"
             alt="Detail Produk"
           />
           <div>
@@ -113,12 +115,13 @@
                 font-size: 1.4rem;
                 color: var(--text-muted);
                 margin-bottom: 1rem;
+                line-height: 1.65;
               "
             ></p>
             <p
               id="modal-prod-stock"
               style="
-                font-size: 1.4rem;
+                font-size: 1.35rem;
                 color: var(--text-main);
                 font-weight: 500;
               "
