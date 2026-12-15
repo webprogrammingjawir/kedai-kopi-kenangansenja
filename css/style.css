@@ -1684,20 +1684,9 @@ footer .credit {
 .split-visual {
   position: relative;
   min-height: 44rem;
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(10, 10, 10, 0.72) 0%,
-      rgba(10, 10, 10, 0.25) 55%,
-      rgba(10, 10, 10, 0.85) 100%
-    ),
-    url("../img/promo/liniproduk.jpg");
+  background-image: url("../img/promo/liniproduk.jpg");
   background-size: cover;
   background-position: center;
-  padding: 3.4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 
 .split-visual h3 {
@@ -1926,18 +1915,18 @@ footer .credit {
   margin-bottom: 1.4rem;
 }
 
-/* ================= Welcome Promo Pop-up Banner (Poster Bersih) ================= */
+/* ================= Welcome Promo Pop-up Banner (Kotak Fit-Content Sesuai Rasio Gambar) ================= */
 .promo-popup-overlay {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 100000;
-  background-color: rgba(0, 0, 0, 0.8);
+  background-color: rgba(0, 0, 0, 0.84);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 2.5rem;
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -1947,15 +1936,11 @@ footer .credit {
   opacity: 1;
 }
 
-.promo-popup-card {
+.promo-popup-wrapper {
   position: relative;
-  width: auto;
-  max-width: min(46rem, 92vw);
-  background-color: transparent;
-  border: 2px solid var(--primary);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  display: inline-block;
+  width: fit-content;
+  max-width: 90vw;
   transform: translateY(24px) scale(0.95);
   animation: popupBounceIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -1968,15 +1953,83 @@ footer .credit {
 
 .promo-popup-close {
   position: absolute;
-  top: 1.2rem;
-  right: 1.2rem;
-  z-index: 5;
+  top: -1.6rem;
+  right: -1.6rem;
+  z-index: 10;
   width: 3.6rem;
   height: 3.6rem;
   border-radius: 50%;
-  background-color: rgba(10, 10, 10, 0.82);
+  background-color: #141414;
   color: #fff;
-  border: 1px solid var(--primary);
+  border: 2px solid var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+  transition: var(--transition);
+}
+
+.promo-popup-close:hover {
+  background-color: var(--primary);
+  color: #000;
+  transform: rotate(90deg) scale(1.06);
+}
+
+.promo-popup-card {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  background-color: transparent;
+  border: 2px solid var(--primary);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  line-height: 0;
+}
+
+.promo-popup-track {
+  display: block;
+}
+
+.promo-popup-slide {
+  display: none;
+  line-height: 0;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.promo-popup-slide.active {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.promo-popup-poster-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 86vw;
+  max-height: 80vh;
+}
+
+.promo-popup-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background-color: rgba(10, 10, 10, 0.72);
+  color: #fff;
+  border: 1px solid var(--border-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1984,22 +2037,45 @@ footer .credit {
   transition: var(--transition);
 }
 
-.promo-popup-close:hover {
+.promo-popup-nav:hover {
   background-color: var(--primary);
   color: #000;
-  transform: rotate(90deg);
 }
 
-.promo-popup-poster-link {
-  display: block;
-  line-height: 0;
+.promo-popup-nav.prev {
+  left: 1rem;
 }
 
-.promo-popup-poster-img {
-  width: 100%;
-  max-height: 82vh;
-  object-fit: contain;
-  display: block;
+.promo-popup-nav.next {
+  right: 1rem;
+}
+
+.promo-popup-dots {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  background-color: rgba(10, 10, 10, 0.65);
+}
+
+.promo-popup-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.promo-popup-dot.active {
+  width: 2.2rem;
+  border-radius: 999px;
+  background-color: var(--primary);
 }
 
 /* ================= Responsive ================= */

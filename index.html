@@ -17,7 +17,7 @@
     <div id="global-header"></div>
     <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
 
-    <!-- Pop-up Banner Iklan Landing Page (Poster Bersih) -->
+    <!-- Pop-up Banner Iklan Landing Page (2-Slide Auto Fit-Content + Tombol X Luar) -->
     <div
       class="promo-popup-overlay"
       id="welcome-promo-popup"
@@ -25,7 +25,7 @@
       aria-modal="true"
       aria-label="Banner Promo Kopi Kenangan Senja"
     >
-      <div class="promo-popup-card">
+      <div class="promo-popup-wrapper">
         <button
           type="button"
           class="promo-popup-close"
@@ -35,13 +35,60 @@
           <i data-feather="x" width="18" height="18"></i>
         </button>
 
-        <a href="promo.html" class="promo-popup-poster-link">
-          <img
-            src="img/promo/popup.png"
-            alt="Promo Spesial Kopi Kenangan Senja"
-            class="promo-popup-poster-img"
-          />
-        </a>
+        <div class="promo-popup-card">
+          <div class="promo-popup-track" id="promo-popup-track">
+            <a href="promo.html" class="promo-popup-slide active">
+              <img
+                src="img/promo/popup.png"
+                alt="Promo Spesial Kopi Kenangan Senja 1"
+                class="promo-popup-poster-img"
+              />
+            </a>
+            <a href="promo.html" class="promo-popup-slide">
+              <img
+                src="img/promo/popup2.png"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'img/promo/banner2.png';
+                "
+                alt="Promo Spesial Kopi Kenangan Senja 2"
+                class="promo-popup-poster-img"
+              />
+            </a>
+          </div>
+
+          <button
+            type="button"
+            class="promo-popup-nav prev"
+            id="popup-prev-btn"
+            aria-label="Poster Sebelumnya"
+          >
+            <i data-feather="chevron-left" width="16" height="16"></i>
+          </button>
+          <button
+            type="button"
+            class="promo-popup-nav next"
+            id="popup-next-btn"
+            aria-label="Poster Berikutnya"
+          >
+            <i data-feather="chevron-right" width="16" height="16"></i>
+          </button>
+
+          <div class="promo-popup-dots">
+            <button
+              type="button"
+              class="promo-popup-dot active"
+              data-index="0"
+              aria-label="Poster 1"
+            ></button>
+            <button
+              type="button"
+              class="promo-popup-dot"
+              data-index="1"
+              aria-label="Poster 2"
+            ></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -75,19 +122,17 @@
 
       <main class="content">
         <h1 class="hero-animate hero-delay-1">
-          Mari Nikmati Biji <span>Kopi</span> Pilihan
+          Seduhan Terbaik untuk <span>Senjamu</span>
         </h1>
         <p class="hero-animate hero-delay-2">
-          Biarkan Kopi Kenangan Senja menjadi teman seduhmu setiap hari. Selamat
-          datang di katalog biji kopi pilihan yang disangrai segar dengan
-          presisi untuk menjaga aroma dan karakter rasa terbaik di setiap
-          cangkir.
+          Biji kopi pilihan Nusantara yang disangrai segar setiap minggu. Pilih
+          karakter rasamu dan nikmati di rumah.
         </p>
         <div
           class="hero-animate hero-delay-3"
           style="display: flex; flex-wrap: wrap; gap: 1.4rem"
         >
-          <a href="product.html" class="cta cta-pulse">Lihat Katalog Beans</a>
+          <a href="product.html" class="cta cta-pulse">Belanja Biji Kopi</a>
           <a
             href="brew-guide.html"
             class="cta"
@@ -97,7 +142,7 @@
               border: 1px solid var(--primary) !important;
               box-shadow: none;
             "
-            >Simulator Seduh</a
+            >Coba Simulator Seduh</a
           >
         </div>
 
@@ -210,13 +255,7 @@
       id="featured-products"
       aria-label="Lini Produk Kopi Kenangan Senja"
     >
-      <div class="split-visual">
-        <h3>Lini Produk <span>Kopi Kenangan Senja</span></h3>
-        <div class="split-visual-badge">
-          <i data-feather="coffee" width="16" height="16"></i>
-          <span>Fresh Roast 250g &bull; Siap Kirim</span>
-        </div>
-      </div>
+      <div class="split-visual"></div>
 
       <div class="split-menu-panel">
         <div>
@@ -783,16 +822,49 @@
       });
     </script>
 
-    <!-- Skrip Mandiri Pop-up Banner Promo (Poster Bersih) -->
+    <!-- Skrip Mandiri Pop-up Banner Promo (2-Slide Auto Fit-Content) -->
     <script>
       (function () {
         function initWelcomePopup() {
           var popup = document.getElementById("welcome-promo-popup");
           var closeBtn = document.getElementById("close-welcome-popup");
+          var slides = document.querySelectorAll(".promo-popup-slide");
+          var prevBtn = document.getElementById("popup-prev-btn");
+          var nextBtn = document.getElementById("popup-next-btn");
+          var dots = document.querySelectorAll(".promo-popup-dot");
 
-          if (!popup) return;
+          if (!popup || !slides.length) return;
+
+          var currentSlide = 0;
+          var totalSlides = slides.length;
+          var slideTimer = null;
+
+          function goToSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+            slides.forEach(function (slide, i) {
+              slide.classList.toggle("active", i === currentSlide);
+            });
+            dots.forEach(function (dot, i) {
+              dot.classList.toggle("active", i === currentSlide);
+            });
+          }
+
+          function startAutoSlide() {
+            stopAutoSlide();
+            slideTimer = setInterval(function () {
+              goToSlide(currentSlide + 1);
+            }, 3000);
+          }
+
+          function stopAutoSlide() {
+            if (slideTimer) {
+              clearInterval(slideTimer);
+              slideTimer = null;
+            }
+          }
 
           function hidePopup() {
+            stopAutoSlide();
             popup.classList.remove("active");
             popup.style.display = "none";
           }
@@ -801,8 +873,34 @@
             popup.style.display = "flex";
             requestAnimationFrame(function () {
               popup.classList.add("active");
+              startAutoSlide();
             });
           }, 600);
+
+          if (prevBtn) {
+            prevBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              goToSlide(currentSlide - 1);
+              startAutoSlide();
+            });
+          }
+
+          if (nextBtn) {
+            nextBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              goToSlide(currentSlide + 1);
+              startAutoSlide();
+            });
+          }
+
+          dots.forEach(function (dot) {
+            dot.addEventListener("click", function (e) {
+              e.stopPropagation();
+              var idx = parseInt(dot.getAttribute("data-index"), 10) || 0;
+              goToSlide(idx);
+              startAutoSlide();
+            });
+          });
 
           if (closeBtn) closeBtn.addEventListener("click", hidePopup);
 

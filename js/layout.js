@@ -50,10 +50,9 @@ const renderGlobalLayout = () => {
     headerSlot.innerHTML = `
       <header>
         <nav class="navbar" aria-label="Navigasi Utama">
-          <a href="index.html" class="navbar-logo">
-            <img src="img/logo.png" alt="Logo Kopi Kenangan Senja">
-            <span class="brand-text">Kopi Kenangan Senja</span>
-          </a>
+        <a href="index.html" class="navbar-logo" aria-label="Kopi Kenangan Senja">
+  <img src="img/logo.png" alt="Logo Kopi Kenangan Senja" />
+</a>
 
           <div class="navbar-nav" id="navbar-nav">
             ${primaryLinksHTML}
